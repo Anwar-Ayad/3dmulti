@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AR Gallery</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #111;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #222;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .bottom {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Choisis des objets 3D</h1>
+
+<div class="grid">
+  <div class="card">
+    🦁 Lion
+    <button onclick="add('lion.glb')">Ajouter</button>
+  </div>
+
+  <div class="card">
+    🗿 Statue
+    <button onclick="add('statue.glb')">Ajouter</button>
+  </div>
+
+  <div class="card">
+    🛏️ Lit
+    <button onclick="add('bed.glb')">Ajouter</button>
+  </div>
+</div>
+
+<div class="bottom">
+  <button onclick="go()">🚀 Voir en AR / Scene Editor</button>
+</div>
+
+<script>
+  let scene = [];
+
+  function add(model) {
+    scene.push({
+      id: Date.now(),
+      model,
+      x: 100,
+      y: 100,
+      rotation: 0
+    });
+
+    localStorage.setItem("scene", JSON.stringify(scene));
+    alert(model + " ajouté !");
+  }
+
+  function go() {
+    window.location.href = "viewer.html";
+  }
+</script>
+
+</body>
+</html>
